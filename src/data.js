@@ -10,7 +10,7 @@ export const profile = {
   summary:
     "Business Information Systems student at State Polytechnic of Malang with practical experience across web, mobile, and backend development. Currently serving as a Fullstack Engineer Intern at DOT Indonesia, contributing to the company's Internal HRIS Platform with Next.js, Flutter, and NestJS. Focused on building reliable, maintainable features for attendance, leave, and approval workflows.",
   about:
-    'I design and build products end to end: a Next.js and tRPC interface on the surface, a NestJS or Laravel service underneath, and a Flutter app in between when the product needs to travel. Most of my work lives in operational software — attendance, approvals, accreditation and clearance — where clarity, correctness and maintainability matter more than decoration.',
+    'These days I spend most of my time maintaining and fixing production-ready products — hunting down bugs, cleaning up business logic, and rewriting slow queries into something more efficient. Next.js and tRPC on the surface, NestJS or Laravel underneath, Flutter when the product has to move, all built to hold up under real users and real data.',
   languages: ['Indonesian (Native)', 'English (Beginner)'],
 };
 
