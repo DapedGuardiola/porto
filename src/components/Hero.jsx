@@ -75,18 +75,15 @@ export default function Hero() {
             <img
               src={heroPortrait}
               alt={`Portrait of ${profile.name}`}
-              className="size-[3/4] object-cover object-[center_30%]"
+              className="size-full object-cover object-[center_30%]"
               loading="eager"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />
           </div>
-          <a
-            href="#portfolio"
-            className="absolute bottom-6 right-2 grid size-16 place-items-center rounded-full bg-wine/90 text-white backdrop-blur transition-transform duration-300 hover:scale-105 md:-right-4"
-            aria-label="Go to portfolio"
-          >
-            <ArrowIcon className="size-5 rotate-90" />
-          </a>
+          <span className="absolute bottom-[14.6%] right-[14.6%] flex translate-x-1/2 translate-y-1/2 items-center gap-2 rounded-full border border-white/15 bg-wine/90 px-4 py-2.5 text-[0.62rem] font-medium uppercase tracking-[0.28em] text-white shadow-[0_12px_32px_rgba(0,0,0,0.4)] backdrop-blur md:px-5">
+            <span className="size-1.5 rounded-full bg-white/80" aria-hidden="true" />
+            Intern
+          </span>
         </div>
       </div>
     </section>

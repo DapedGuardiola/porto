@@ -30,7 +30,7 @@ export default function Navbar() {
     >
       <div className="section-shell flex h-[76px] items-center justify-between">
         <a href="#home" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="font-display text-xl tracking-[0.2em] text-white">MSRD</span>
+          <span className="font-display text-xl tracking-[0.2em] text-white">DAVID</span>
           <span className="size-1.5 rounded-full bg-wine-bright transition-transform duration-300 group-hover:scale-150" />
         </a>
 

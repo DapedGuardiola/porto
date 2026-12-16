@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="section-shell">
         <div className="flex flex-col items-center gap-6">
           <a href="#home" className="flex items-center gap-2">
-            <span className="font-display text-2xl tracking-[0.2em] text-white">MSRD</span>
+            <span className="font-display text-2xl tracking-[0.2em] text-white">DAVID</span>
             <span className="size-1.5 rounded-full bg-wine-bright" />
           </a>
 
