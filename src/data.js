@@ -102,9 +102,9 @@ export const skills = {
 };
 
 export const skillRings = [
-  { label: 'TypeScript', value: 90 },
-  { label: 'React & Next.js', value: 88 },
-  { label: 'Flutter', value: 82 },
+  { label: 'TypeScript', value: 70 },
+  { label: 'React & Next.js', value: 76 },
+  { label: 'Flutter', value: 60 },
   { label: 'Laravel / PHP', value: 85 },
   { label: 'NestJS & SQL', value: 80 },
 ];
@@ -172,36 +172,36 @@ export const categories = ['All', 'Web', 'Mobile', 'Backend'];
 
 export const projects = [
   {
-    id: 'clearance',
-    name: 'Student Clearance System',
+    id: 'nextwatch',
+    name: 'NextWatch',
     category: 'Web',
-    tech: ['HTML', 'CSS', 'JavaScript', 'PHP'],
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     summary:
-      'A platform that lets students track the status of their graduation requirement documents, and lets the university verify completeness before graduation.',
+      'A smart movie recommendation platform that turns every watch, rating and interaction into a personalised feed of films the viewer is genuinely likely to enjoy.',
     problem:
-      'The manual process of document submission and validation for graduation is time-consuming, error-prone and difficult to monitor. Students have to visit multiple offices, while staff struggle to track progress across departments.',
+      "Streaming catalogues are enormous, yet most platforms show everyone the same trending rows. Without a clear picture of each viewer's taste, users spend more time browsing than watching and often settle for whatever happens to be on the front page.",
     solution: [
-      'Students can upload, monitor and verify the status of their graduation documents.',
-      'Lecturers and staff can review, validate and approve submissions in real time.',
-      'The system automatically updates clearance status, keeping every step transparent.',
+      'Builds a continuously updated taste profile from watch history, ratings and interaction signals.',
+      'Scores and ranks every title against that profile instead of relying on generic popularity lists.',
+      'Explains why each film is recommended, so users can decide what to watch next with confidence.',
     ],
-    highlights: ['Clearance workflow', 'Role-based approval', 'Status tracking'],
+    highlights: ['Interaction-based recommendations', 'Personalised ranking', 'Explainable suggestions'],
   },
   {
     id: 'agrow',
     name: 'Agrow',
     category: 'Mobile',
-    tech: ['Flutter', 'Laravel'],
+    tech: ['Flutter', 'UI/UX Design'],
     summary:
-      'A smart farming platform for beginner farmers, pairing a learning space with an integrated marketplace for recycled products.',
+      'A UI-based concept for a smart farming app aimed at beginner farmers, pairing a learning space with a marketplace for recycled products. The work focuses on interface design and user flow rather than a production backend.',
     problem:
       'Many beginner farmers struggle to access reliable farming knowledge and lack direct connections with waste processors or sustainable product markets.',
     solution: [
-      'A Smart Agriculture Assistant that offers personalised farming tips and recommendations.',
-      'A learning platform for agricultural education.',
-      'A marketplace where waste processors promote and sell eco-friendly products.',
+      'Designed the Smart Agriculture Assistant interface, presenting personalised farming tips and recommendations.',
+      'Mapped the learning flow and screens for agricultural education content.',
+      'Designed the marketplace interface where waste processors can showcase and sell eco-friendly products.',
     ],
-    highlights: ['SINEC 2025 National Finalist', 'Smart assistant', 'Marketplace'],
+    highlights: ['SINEC 2025 National Finalist', 'UI-based concept', 'Mobile interface design'],
   },
   {
     id: 'akresa',
@@ -218,5 +218,21 @@ export const projects = [
       'An automated report generator that compiles accreditation documentation instantly.',
     ],
     highlights: ['Accreditation reporting', 'Lecturer portfolio', 'Real-time validation'],
+  },
+  {
+    id: 'clearance',
+    name: 'Student Clearance System',
+    category: 'Web',
+    tech: ['HTML', 'CSS', 'JavaScript', 'PHP'],
+    summary:
+      'A platform that lets students track the status of their graduation requirement documents, and lets the university verify completeness before graduation.',
+    problem:
+      'The manual process of document submission and validation for graduation is time-consuming, error-prone and difficult to monitor. Students have to visit multiple offices, while staff struggle to track progress across departments.',
+    solution: [
+      'Students can upload, monitor and verify the status of their graduation documents.',
+      'Lecturers and staff can review, validate and approve submissions in real time.',
+      'The system automatically updates clearance status, keeping every step transparent.',
+    ],
+    highlights: ['Clearance workflow', 'Role-based approval', 'Status tracking'],
   },
 ];

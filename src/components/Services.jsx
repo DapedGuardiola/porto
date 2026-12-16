@@ -1,9 +1,10 @@
 import { services } from '../data';
 import { ServiceIcon } from './Icons';
+import PinnedSection from './PinnedSection';
 
 export default function Services() {
   return (
-    <section id="services" className="border-t border-white/5 py-20 md:py-28">
+    <PinnedSection id="services" className="border-t border-white/5" contentClassName="py-24 md:py-28">
       <div className="section-shell">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="section-label">What I do</p>
@@ -34,6 +35,6 @@ export default function Services() {
           ))}
         </div>
       </div>
-    </section>
+    </PinnedSection>
   );
 }

@@ -1,4 +1,4 @@
-import { portraitColor } from '../assets';
+import { heroPortrait } from '../assets';
 import { profile, stats } from '../data';
 import { ArrowIcon, MailIcon, PinIcon } from './Icons';
 
@@ -71,11 +71,11 @@ export default function Hero() {
             style={{ background: 'radial-gradient(circle, rgba(167,92,92,0.35) 0%, rgba(23,25,30,0) 68%)' }}
             aria-hidden="true"
           />
-          <div className="relative aspect-square overflow-hidden rounded-full border border-white/10 bg-ink-soft">
+          <div className="relative mx-auto aspect-square max-h-[440px] w-full overflow-hidden rounded-full border border-white/10 bg-ink-soft">
             <img
-              src={portraitColor}
+              src={heroPortrait}
               alt={`Portrait of ${profile.name}`}
-              className="size-full object-cover object-top"
+              className="size-[3/4] object-cover object-[center_30%]"
               loading="eager"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" aria-hidden="true" />

@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import { skillRings, skills } from '../data';
+import PinnedSection from './PinnedSection';
 
 function Ring({ value, label, delay }) {
   const radius = 46;
@@ -18,7 +20,9 @@ function Ring({ value, label, delay }) {
             stroke="var(--color-wine-bright)"
             strokeWidth="3"
             strokeLinecap="round"
-            strokeDasharray={`${dash} ${circumference}`}
+            strokeDasharray={circumference}
+            className="ring-progress"
+            style={{ '--ring-length': circumference, '--ring-offset': circumference - dash }}
           />
         </svg>
         <span className="absolute inset-0 grid place-items-center text-sm font-medium text-white">{value}%</span>
@@ -36,15 +40,36 @@ const groups = [
 ];
 
 export default function Skills() {
+  const ringsRef = useRef(null);
+  const [ringsActive, setRingsActive] = useState(false);
+
+  useEffect(() => {
+    const node = ringsRef.current;
+    if (!node) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setRingsActive(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="skills" className="border-t border-white/5 py-20 md:py-28">
+    <PinnedSection id="skills" className="border-t border-white/5" contentClassName="py-24 md:py-28">
       <div className="section-shell">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="section-label">Toolbox</p>
           <h2 className="section-title mt-4">Skills</h2>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+        <div
+          ref={ringsRef}
+          className={`mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 ${
+            ringsActive ? 'ring-filled' : ''
+          }`}
+        >
           {skillRings.map((ring, index) => (
             <Ring key={ring.label} value={ring.value} label={ring.label} delay={index * 60} />
           ))}
@@ -68,6 +93,6 @@ export default function Skills() {
           ))}
         </div>
       </div>
-    </section>
+    </PinnedSection>
   );
 }

@@ -1,6 +1,6 @@
-import { portraitBw } from '../assets';
 import { profile } from '../data';
 import { ArrowIcon } from './Icons';
+import PinnedSection from './PinnedSection';
 
 const facts = [
   { label: 'Based in', value: profile.location },
@@ -11,7 +11,7 @@ const facts = [
 
 export default function About() {
   return (
-    <section id="about" className="relative border-t border-white/5 py-20 md:py-28">
+    <PinnedSection id="about" className="border-t border-white/5" contentClassName="py-24 md:py-28">
       <div className="section-shell">
         <div className="reveal mx-auto max-w-2xl text-center">
           <p className="section-label">Get to know me</p>
@@ -22,26 +22,7 @@ export default function About() {
           </p>
         </div>
 
-        <div className="mt-16 grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="reveal relative mx-auto w-full max-w-[360px]">
-            <div
-              className="absolute -inset-4 rounded-[999px_999px_32px_32px] border border-white/8"
-              aria-hidden="true"
-            />
-            <div className="arch-mask relative overflow-hidden border border-white/10">
-              <img
-                src={portraitBw}
-                alt={`${profile.name} in black and white`}
-                className="h-[460px] w-full object-cover object-top grayscale"
-                loading="lazy"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"
-                aria-hidden="true"
-              />
-            </div>
-          </div>
-
+        <div className="mx-auto mt-16 max-w-3xl">
           <div className="reveal">
             <p className="text-[0.95rem] leading-relaxed text-mist">{profile.about}</p>
             <p className="mt-4 text-[0.95rem] leading-relaxed text-mist">{profile.summary}</p>
@@ -62,6 +43,6 @@ export default function About() {
           </div>
         </div>
       </div>
-    </section>
+    </PinnedSection>
   );
 }

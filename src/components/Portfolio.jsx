@@ -1,16 +1,35 @@
-import { useEffect, useMemo, useState } from 'react';
-import { clearanceOne, clearanceTwo } from '../assets';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  agrowFrame,
+  agrowOne,
+  agrowThumb,
+  agrowTwo,
+  akresaThree,
+  akresaThumb,
+  akresaTwo,
+  clearanceNew,
+  clearanceOne,
+  clearanceTwo,
+  nextwatchMain,
+  nextwatchOne,
+  nextwatchTwo,
+} from '../assets';
 import { categories, projects } from '../data';
 import { ArrowIcon, CloseIcon } from './Icons';
+import useHorizontalPin from './useHorizontalPin';
 
 const covers = {
-  clearance: clearanceOne,
-  agrow: null,
-  akresa: null,
+  clearance: clearanceNew,
+  agrow: agrowFrame,
+  akresa: akresaThumb,
+  nextwatch: nextwatchMain,
 };
 
 const galleries = {
-  clearance: [clearanceOne, clearanceTwo],
+  clearance: [clearanceNew, clearanceOne, clearanceTwo],
+  agrow: [agrowFrame, agrowThumb, agrowOne, agrowTwo],
+  akresa: [akresaTwo, akresaThree],
+  nextwatch: [nextwatchMain, nextwatchOne, nextwatchTwo],
 };
 
 function ProjectCover({ project }) {
@@ -140,6 +159,10 @@ function ProjectModal({ project, onClose }) {
 export default function Portfolio() {
   const [filter, setFilter] = useState('All');
   const [active, setActive] = useState(null);
+  const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const stageCount = useHorizontalPin(sectionRef, viewportRef, trackRef);
 
   const visible = useMemo(
     () => (filter === 'All' ? projects : projects.filter((project) => project.category === filter)),
@@ -147,68 +170,92 @@ export default function Portfolio() {
   );
 
   return (
-    <section id="portfolio" className="border-t border-white/5 py-20 md:py-28">
-      <div className="section-shell">
-        <div className="reveal mx-auto max-w-2xl text-center">
-          <p className="section-label">Selected work</p>
-          <h2 className="section-title mt-4">Portfolio</h2>
-          <p className="mt-4 text-sm leading-relaxed text-mist">
-            Case studies from academic projects and the SINEC national essay competition.
-          </p>
+    <>
+      <section id="portfolio" ref={sectionRef} className="portfolio-section relative border-t border-white/5">
+        <div className="portfolio-pin sticky top-0 flex h-dvh flex-col overflow-hidden pb-6 pt-[88px] md:pb-8 md:pt-[108px]">
+          <div className="section-shell shrink-0">
+            <div className="reveal mx-auto max-w-2xl text-center">
+              <p className="section-label">Selected work</p>
+              <h2 className="section-title mt-3 text-[2rem] sm:mt-4 sm:text-[2.75rem] md:text-[3.25rem]">Portfolio</h2>
+              <p className="mt-3 hidden text-sm leading-relaxed text-mist sm:block">
+                Case studies from academic projects and the SINEC national essay competition.
+              </p>
+            </div>
+
+            <div className="reveal mt-5 flex flex-wrap items-center justify-center gap-2 md:mt-6">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setFilter(category)}
+                  className={`rounded-full border px-5 py-2 text-[0.76rem] transition-all duration-300 ${
+                    filter === category
+                      ? 'border-wine bg-wine text-white'
+                      : 'border-white/12 text-mist hover:border-white/30 hover:text-white'
+                  }`}
+                  aria-pressed={filter === category}
+                >
+                  {category === 'All' ? 'All Projects' : category}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            ref={viewportRef}
+            className="portfolio-viewport relative mt-6 flex min-h-0 flex-1 items-center overflow-hidden md:mt-8"
+          >
+            <div ref={trackRef} className="portfolio-track flex w-max shrink-0 items-start gap-5 will-change-transform md:gap-6">
+              {visible.map((project) => (
+                <article
+                  key={project.id}
+                  className="reveal group w-[78vw] shrink-0 sm:w-[330px] md:w-[360px] lg:w-[380px]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setActive(project)}
+                    className="surface-card block w-full overflow-hidden rounded-2xl text-left transition-all duration-500 hover:-translate-y-1.5 hover:border-wine-bright/40"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <ProjectCover project={project} />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-soft/90 via-ink/10 to-transparent opacity-80"
+                        aria-hidden="true"
+                      />
+                      <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-[0.62rem] uppercase tracking-[0.2em] text-white/80 backdrop-blur">
+                        {project.category}
+                      </span>
+                    </div>
+                    <div className="flex items-start justify-between gap-4 p-5 sm:p-6">
+                      <div>
+                        <h3 className="font-display text-lg text-white">{project.name}</h3>
+                        <p className="mt-1.5 text-[0.72rem] text-slate">{project.tech.join(' · ')}</p>
+                      </div>
+                      <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-white/12 text-mist transition-all duration-300 group-hover:border-wine-bright group-hover:text-white">
+                        <ArrowIcon className="size-3.5" />
+                      </span>
+                    </div>
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="reveal mt-10 flex flex-wrap items-center justify-center gap-2.5">
-          {categories.map((category) => (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setFilter(category)}
-              className={`rounded-full border px-5 py-2 text-[0.76rem] transition-all duration-300 ${
-                filter === category
-                  ? 'border-wine bg-wine text-white'
-                  : 'border-white/12 text-mist hover:border-white/30 hover:text-white'
-              }`}
-              aria-pressed={filter === category}
-            >
-              {category === 'All' ? 'All Projects' : category}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project) => (
-            <article key={project.id} className="reveal group">
-              <button
-                type="button"
-                onClick={() => setActive(project)}
-                className="surface-card block w-full overflow-hidden rounded-2xl text-left transition-all duration-500 hover:-translate-y-1.5 hover:border-wine-bright/40"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <ProjectCover project={project} />
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-soft/90 via-ink/10 to-transparent opacity-80"
-                    aria-hidden="true"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-ink/70 px-3 py-1 text-[0.62rem] uppercase tracking-[0.2em] text-white/80 backdrop-blur">
-                    {project.category}
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-4 p-6">
-                  <div>
-                    <h3 className="font-display text-lg text-white">{project.name}</h3>
-                    <p className="mt-1.5 text-[0.72rem] text-slate">{project.tech.join(' · ')}</p>
-                  </div>
-                  <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-white/12 text-mist transition-all duration-300 group-hover:border-wine-bright group-hover:text-white">
-                    <ArrowIcon className="size-3.5" />
-                  </span>
-                </div>
-              </button>
-            </article>
-          ))}
-        </div>
-      </div>
+        {stageCount > 0 && (
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            {Array.from({ length: stageCount }).map((_, index) => (
+              <span
+                key={index}
+                className="snap-stage absolute left-0 h-px w-px"
+                style={{ top: `calc(var(--portfolio-extra, 0px) * ${(index + 1) / stageCount})` }}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
       {active && <ProjectModal project={active} onClose={() => setActive(null)} />}
-    </section>
+    </>
   );
 }

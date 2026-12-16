@@ -22,7 +22,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-snap-type: y mandatory;
   }
 
   body {
@@ -30,7 +30,7 @@
     color: #fff;
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {
@@ -42,6 +42,62 @@
     outline: 2px solid var(--color-wine-bright);
     outline-offset: 3px;
   }
+}
+
+/* Scroll stopping: each section is a snap point. Sections taller than the
+   viewport get extra snap points on their main blocks so their content stays
+   reachable, and Journey adds snap points per internal scroll stage. */
+main > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+main > section:not(#journey) > .section-shell > * {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+.snap-stage {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* Pinned sections: hold a full viewport like Journey. When the content is
+   taller than the screen, the section grows and the inner content glides with
+   the page scroll so all of it stays reachable. */
+.pinned-section {
+  height: calc(100dvh + var(--pin-extra, 0px));
+}
+
+.pinned-viewport {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pinned-content {
+  flex: 0 0 auto;
+  margin-block: auto;
+  will-change: transform;
+}
+
+/* Portfolio: pinned vertically, the project track moves horizontally. */
+.portfolio-section {
+  height: calc(100dvh + var(--portfolio-extra, 0px));
+}
+
+.portfolio-track {
+  padding-inline: max(1.5rem, calc((100vw - 1200px) / 2 + 1.5rem));
+}
+
+/* Final resting point so mandatory snapping does not pull the page back up
+   when the footer is in view. */
+footer {
+  scroll-snap-align: end;
+  scroll-snap-stop: normal;
 }
 
 @layer components {
@@ -123,6 +179,18 @@
     transform: none;
   }
 
+  /* Skill ring: the stroke fills up to its percentage while the section is in
+     view, and empties again when it leaves. */
+  .ring-progress {
+    stroke-dashoffset: var(--ring-length);
+    transition: stroke-dashoffset 0.6s ease;
+  }
+
+  .ring-filled .ring-progress {
+    stroke-dashoffset: var(--ring-offset);
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+  }
+
   .arch-mask {
     border-radius: 999px 999px 24px 24px;
   }
@@ -131,11 +199,53 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+    scroll-snap-type: none;
   }
 
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .ring-progress {
+    stroke-dashoffset: var(--ring-offset);
+    transition: none;
+  }
+
+  .pinned-section {
+    height: auto;
+  }
+
+  .pinned-viewport {
+    position: static;
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pinned-content {
+    margin-block: 0;
+    transform: none !important;
+  }
+
+  .portfolio-section {
+    height: auto;
+  }
+
+  .portfolio-pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .portfolio-viewport {
+    flex: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .portfolio-track {
+    transform: none !important;
   }
 }
