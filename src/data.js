@@ -118,6 +118,13 @@ export const experience = [
       'Internal HRIS Platform. Delivered end-to-end features across Next.js/tRPC web, Flutter mobile and NestJS API, covering time-entry requests, approvals, leave and remote workflows, restriction notifications and query optimization.',
   },
   {
+    period: '2026',
+    org: 'NextWatch',
+    title: 'Movie Recommendation System',
+    description:
+      'Smart movie recommendation platform built with Next.js, TypeScript and Tailwind CSS. Builds a continuously updated taste profile from watch history, ratings and interactions, scores and ranks every title against that profile, and explains why each film is recommended.',
+  },
+  {
     period: '2025',
     org: 'Project Based Learning 5',
     title: 'Event Organizer System',
@@ -139,14 +146,14 @@ export const experience = [
       'App and system designer of the AGROW application; national finalist in the 2025 SINEC essay competition.',
   },
   {
-    period: '2025',
+    period: '2024',
     org: 'Project Based Learning 3',
     title: 'Graduation Clearance System',
     description:
       'Student graduation clearance system built with native PHP and JavaScript.',
   },
   {
-    period: '2024',
+    period: '2023',
     org: 'First Semester Project',
     title: 'Library System',
     description: 'Library management algorithm implemented in Java.',
